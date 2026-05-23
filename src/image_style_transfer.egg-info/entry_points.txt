@@ -1,0 +1,2 @@
+[console_scripts]
+image-style-transfer = image_style_transfer.transform_images:main

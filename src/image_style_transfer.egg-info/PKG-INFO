@@ -1,0 +1,153 @@
+Metadata-Version: 2.4
+Name: image-style-transfer
+Version: 0.1.0
+Summary: A style transfer utility utilizing Gemini API to generate TV backgrounds
+Author-email: Michael Librizzi <mlibriz26@gmail.com>
+License: MIT
+Project-URL: Homepage, https://github.com/mlibriz/image-style-transfer
+Project-URL: Repository, https://github.com/mlibriz/image-style-transfer
+Project-URL: Issues, https://github.com/mlibriz/image-style-transfer/issues
+Keywords: gemini,style-transfer,image-processing,ai
+Classifier: Programming Language :: Python :: 3
+Classifier: License :: OSI Approved :: MIT License
+Classifier: Operating System :: OS Independent
+Classifier: Topic :: Multimedia :: Graphics
+Classifier: Topic :: Scientific/Engineering :: Artificial Intelligence
+Requires-Python: >=3.8
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Requires-Dist: google-genai
+Requires-Dist: pillow
+Requires-Dist: pillow-heif
+Requires-Dist: python-dotenv
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"
+Requires-Dist: pytest-mock; extra == "dev"
+Dynamic: license-file
+
+# Image Style Transfer
+
+[![PyPI version](https://img.shields.io/pypi/v/image-style-transfer.svg)](https://pypi.org/project/image-style-transfer/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Python Version](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/)
+
+This project takes input photos and restyles them using the Gemini API to match a specific reference image's artistic medium, color grading, and texture. It is designed to generate consistent, high-quality 4K landscape assets.
+
+---
+
+## Primary Use Cases
+
+### 🎨 Unified Art Style for Samsung Frame TV
+The primary inspiration for this tool is **creating a cohesive, custom art collection for a Frame TV display**. 
+* **The Problem**: Displaying a random mix of family photos, phone snapshots, and vacation pictures on a Frame TV can look disorganized and clash with your room's decor.
+* **The Solution**: Use this tool to process all your personal photos against a single reference style (e.g., a vintage sepia sketch, charcoal drawing, watercolor wash, or oil painting). The AI restyles every image so they share identical color grading, strokes, and canvas textures. Your TV display will look like a professionally curated art gallery while showcasing your own memories.
+
+### 🖼 Other Use Cases
+* **Consistent Desktop/Tablet Wallpapers**: Restyle your favorite images to share a uniform aesthetic across all your device backgrounds.
+* **Digital Art Framing & Galleries**: Prep personal photography for display in digital frames.
+* **Cohesive Website/Blog Graphics**: Instantly unify stock photography or custom illustrations to match your brand's style.
+
+---
+
+## Project Structure
+- `src/image_style_transfer/transform_images.py`: The core Python script that handles image processing, HEIC conversion, and communication with the Gemini API.
+- `Run Image Style Transfer.bat`: A convenient batch script to create a virtual environment, install the package, and run the style transfer CLI on Windows.
+- `input/`: Directory for placing your source images (supports JPG, PNG, HEIC, WEBP).
+- `output/`: Directory where the restyled 4K 16:9 images are saved.
+- `reference/`: Directory containing your style reference image.
+
+---
+
+## Customizing the Style Reference
+
+The `reference/` directory contains the style template used by the app. 
+
+### How to Change the Style:
+1. Open the [reference/](reference/) folder.
+2. Delete the existing image and drop in **exactly one image** of the new style you want to apply.
+3. **The file name and extension (PNG, JPG, HEIC, WEBP) do not matter**. The application will automatically scan the folder and use the first image it finds as the style blueprint.
+4. *Tip for best results*: To avoid object or figure hallucinations, use a style reference image that is **realistic but does not contain people** (e.g., a sketch of a landscape, trees, or neutral objects).
+
+---
+
+## Prerequisites
+- Python 3.8 or higher
+- A valid Gemini API key. If the `GEMINI_API_KEY` environment variable is not set, the CLI will look for a `.env` file or prompt you to enter it (saving it to `.env` for future runs).
+
+---
+
+## Installation & Usage
+
+### Windows (Quick Start)
+Simply double-click `Run Image Style Transfer.bat`. This script will:
+1. Create a local Python virtual environment (`.venv`) if it doesn't exist.
+2. Install the application in editable mode (`pip install -e .`).
+3. Setup a `.env` file with your Gemini API key if needed.
+4. Execute the style transfer program.
+
+### Manual Installation (All Platforms)
+
+1. **Clone the Repository**:
+   ```bash
+   git clone https://github.com/mlibriz/image-style-transfer.git
+   cd image-style-transfer
+   ```
+2. **Create and Activate a Virtual Environment**:
+   ```bash
+   python -m venv .venv
+   source .venv/bin/activate  # On Windows use: .venv\Scripts\activate
+   ```
+3. **Install the Package**:
+   ```bash
+   pip install -e .
+   ```
+4. **Configure your API Key**:
+   Create a `.env` file in the root directory:
+   ```env
+   GEMINI_API_KEY=your_gemini_api_key_here
+   ```
+5. **Run the CLI**:
+   ```bash
+   image-style-transfer
+   ```
+
+---
+
+## CLI Options
+
+By default, the tool searches the current working directory for `input/`, `output/`, and `reference/`. You can customize these by passing arguments:
+
+```bash
+image-style-transfer --input my_inputs/ --output my_outputs/ --reference my_style_folder/ --run-type full
+```
+
+### Options List
+- `-i, --input PATH`: Directory containing input images or path to a single image (default: `input`).
+- `-o, --output PATH`: Directory where restyled images are saved (default: `output`).
+- `-r, --reference PATH`: Path to style reference folder or file (default: `reference`).
+- `-t, --run-type {single,full}`: Run mode: `'single'` for a single image, or `'full'` for processing a whole folder.
+
+Run with `--help` to see all options:
+```bash
+image-style-transfer --help
+```
+
+---
+
+## Contributing
+
+Contributions are welcome! Please check out [CONTRIBUTING.md](CONTRIBUTING.md) for instructions on setting up a development environment and running tests.
+
+---
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+---
+
+## Author
+
+**Michael Librizzi**
+- GitHub: [@mlibriz](https://github.com/mlibriz)
+- Email: mlibriz26@gmail.com

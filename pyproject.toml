@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=61.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "image-style-transfer"
+version = "0.1.0"
+description = "A style transfer utility utilizing Gemini API to generate TV backgrounds"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [
+    { name = "Michael Librizzi", email = "mlibriz26@gmail.com" }
+]
+keywords = ["gemini", "style-transfer", "image-processing", "ai"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Multimedia :: Graphics",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "google-genai",
+    "pillow",
+    "pillow-heif",
+    "python-dotenv",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-mock",
+]
+
+[project.urls]
+Homepage = "https://github.com/mlibriz/image-style-transfer"
+Repository = "https://github.com/mlibriz/image-style-transfer"
+Issues = "https://github.com/mlibriz/image-style-transfer/issues"
+
+[project.scripts]
+image-style-transfer = "image_style_transfer.transform_images:main"

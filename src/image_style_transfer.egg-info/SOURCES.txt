@@ -1,0 +1,14 @@
+LICENSE
+README.md
+pyproject.toml
+src/image_style_transfer/__init__.py
+src/image_style_transfer/transform_images.py
+src/image_style_transfer.egg-info/PKG-INFO
+src/image_style_transfer.egg-info/SOURCES.txt
+src/image_style_transfer.egg-info/dependency_links.txt
+src/image_style_transfer.egg-info/entry_points.txt
+src/image_style_transfer.egg-info/requires.txt
+src/image_style_transfer.egg-info/top_level.txt
+src/src/image_style_transfer/__init__.py
+src/src/image_style_transfer/transform_images.py
+tests/test_transform.py
